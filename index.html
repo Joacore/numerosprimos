@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Números Primos por Click</title>
+  <style>
+    body {
+      background-color: blue;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      font-family: Arial, sans-serif;
+    }
+    #prime {
+      font-size: 120px;
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="prime">2</div>
+
+  <script>
+    const primeDiv = document.getElementById("prime");
+    let primes = [2];
+
+    function isPrime(n) {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    function nextPrime(p) {
+      let n = p + 1;
+      while (!isPrime(n)) n++;
+      return n;
+    }
+
+    function prevPrime(p) {
+      if (p <= 2) return 2;
+      let n = p - 1;
+      while (n > 2 && !isPrime(n)) n--;
+      return n;
+    }
+
+    let current = 2;
+
+    document.addEventListener("click", (e) => {
+      if (e.button === 0) {
+        // Click izquierdo → siguiente primo
+        current = nextPrime(current);
+      }
+      primeDiv.textContent = current;
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      // Click derecho → primo anterior
+      current = prevPrime(current);
+      primeDiv.textContent = current;
+    });
+  </script>
+</body>
+</html>
